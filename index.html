@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>This is not Onomichi</title>
+<meta name="description" content="My calendar says I was in Onomichi. My photos say otherwise. A year in review about the gap, and a place to test your own calendar.">
+<meta property="og:title" content="This is not Onomichi">
+<meta property="og:description" content="My calendar says I was in Onomichi. My photos say otherwise. A year in review about the gap, and a place to test your own calendar.">
+<meta property="og:image" content="https://ryujiishiguro.github.io/this-is-not-onomichi/shots/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101214);--ink:light-dark(#14171a,#f1f2f3);--mut:light-dark(#5a6168,#a3abb3);--tile:light-dark(#eceff2,#1d2125);--line:light-dark(#cfd5da,#363c42);--cal:light-dark(#2b62d9,#7ea4ff);--g:light-dark(#f0a58f,#8a4a39);--c:light-dark(#d9431e,#ff7c57);
+--f:"Hanken Grotesk","Zen Kaku Gothic New","Hiragino Sans","Noto Sans CJK JP",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root:lang(ja){--f:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans CJK JP",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--f);overflow-x:clip}
+.w{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:auto}
+h1,h2{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+:lang(ja) h1,:lang(ja) h2{font-weight:900;line-height:1.25;letter-spacing:0;word-break:auto-phrase}
+h2{font-size:clamp(30px,4.6vw,54px)}
+p{margin:0;max-width:40em}
+button{font:600 17px/1.2 var(--f);min-height:48px;padding:0 22px;border-radius:8px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+button.go{background:var(--ink);color:var(--bg)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--cal);outline-offset:3px}
+/* hero */
+.hero{position:relative;min-height:min(86svh,860px);background:#5b97ea url(ph/bridge.jpg) 50% 100%/cover;color:#fff;display:flex;flex-direction:column;padding-block:18px 30px}
+.hero h1{font-size:clamp(38px,8vw,104px);color:#0a1b3d;margin-top:clamp(14px,3vh,34px)}
+.hero .bar{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ev{display:inline-block;background:#2b62d9;color:#fff;border-radius:8px;padding:12px 18px 14px;font-size:clamp(16px,1.7vw,20px);line-height:1.4;box-shadow:0 10px 30px #0a1b3d40}
+.ev b{display:block;font-weight:800}
+.hero button{border-color:#0a1b3d;color:#0a1b3d;background:#ffffffb8;flex:none;min-height:44px}
+.truth{margin-top:auto;align-self:flex-start;background:#fff;color:#14171a;border-radius:8px;padding:12px 18px 14px;max-width:min(32em,100%);line-height:1.5}
+.intro{padding-block:clamp(44px,6vw,84px) 0}.intro p{font-size:clamp(20px,2.3vw,28px);line-height:1.5;max-width:34em}
+/* game */
+.game{padding-block:clamp(56px,8vw,110px)}
+.game .say{margin-top:14px;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:30px 0 0}
+.card{position:relative;height:270px;border:0;padding:0;border-radius:10px;overflow:hidden;background:var(--tile);text-align:start;display:block;color:var(--ink);font-weight:400;cursor:pointer}
+.card.big{grid-column:span 2}
+.un{position:absolute;inset:0;background-size:cover;background-position:center;display:flex;align-items:flex-end}
+.un span{padding:12px 14px;font-size:15px;line-height:1.5}
+.ph .un span{background:#101214;color:#fff;width:100%}
+.cov{position:absolute;inset:0;background:var(--k);color:var(--t,#fff);padding:14px 16px;font-size:18px;line-height:1.35;font-weight:600;transition:clip-path .55s cubic-bezier(.7,0,.2,1);clip-path:inset(0)}
+.cov small{display:block;font-size:14px;font-weight:400;margin-bottom:4px}
+.card:hover .cov{filter:brightness(1.07)}
+.pick .cov::after{content:"?";position:absolute;right:14px;bottom:8px;font-size:84px;font-weight:800;line-height:1}
+.pick{outline:4px solid var(--ink);outline-offset:-4px}.pick .cov{box-shadow:inset 0 0 0 4px var(--ink)}
+.open .card{cursor:default}.open .pick{outline:0}.open .pick .cov{box-shadow:none}.open .pick .cov::after{content:none}
+.open .card{height:auto;min-height:270px;display:flex;flex-direction:column}
+.open .cov{position:relative;inset:auto;flex:none;padding-block:10px 12px;font-size:16px}
+.open .un{position:relative;inset:auto;flex:1;min-height:120px;align-items:stretch}
+.open .ph .un{min-height:230px;align-items:flex-end}
+.open .un span{font-size:clamp(17px,1.65vw,21px);line-height:1.45;font-weight:600}.open .ph .un span{font-size:17px}
+.off .un{background-color:var(--ink);color:var(--bg)}.open .off .cov{text-decoration:line-through;text-decoration-thickness:2px}.open .off .cov small{text-decoration:none;display:inline-block;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.row p{font-weight:600;font-size:20px;line-height:1.45}
+.yours{background:#f2b52c;color:#1b1500;padding-block:clamp(56px,8vw,110px)}.yours p{margin-top:14px;font-size:19px}
+.yours .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);margin-top:32px;align-items:start}
+.yours label{display:block;font-weight:600;margin-bottom:18px}.yours input[type=text]{display:block;width:100%;font:400 18px/1.3 var(--f);padding:13px 14px;border:2px solid #1b1500;border-radius:8px;background:#fff;color:#1b1500;margin-top:6px}
+.yours input[type=file]{display:block;font:16px var(--f);margin-top:10px;max-width:100%;color:#1b1500}.yours input[type=file]::file-selector-button{font:600 16px var(--f);min-height:44px;padding:0 16px;border-radius:8px;border:2px solid #1b1500;background:none;color:#1b1500;margin-right:12px;cursor:pointer}
+.yours .or{border-top:2px solid #1b150040;padding-top:20px;margin-top:6px}.yours .fine{font-size:15px;margin-top:8px}
+.post{background:#fff;color:#14171a;border-radius:12px;padding:clamp(20px,3vw,34px);min-height:380px;display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.post .big{font-size:clamp(32px,4.6vw,60px);font-weight:800;line-height:1.12;letter-spacing:-.02em;overflow-wrap:anywhere;margin-top:auto}
+.post .dim{opacity:.38}.post button{border-color:#14171a;color:#14171a}.post .row{margin-top:auto}
+.tally{display:flex;height:56px;width:100%;border-radius:8px;overflow:hidden;gap:3px}.tally i{display:block}
+.keep{background:#1d4fc0;color:#fff;padding-block:clamp(56px,8vw,110px)}.keep .ev{background:#fff;color:#14171a;margin-bottom:clamp(24px,4vw,44px)}.keep p{font-size:clamp(20px,2.3vw,28px);line-height:1.55;max-width:34em;margin-top:22px}
+/* missed */
+.miss{background:#e9d9c3;color:#1b1713;padding-block:clamp(48px,7vw,96px)}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(230px,25vw,330px);gap:12px;margin-top:32px}
+.wall figure{margin:0;border-radius:10px;overflow:hidden;background-size:cover;background-position:center;display:flex;align-items:flex-end}
+.wall figcaption{background:#101214;color:#fff;width:100%;padding:10px 14px;font-size:16px;line-height:1.45}.wall b{margin-inline-end:.6em}
+.wall .l{grid-column:span 2;grid-row:span 2}.wall .m{grid-column:span 2}
+dt{font-weight:800}dd{margin:0}
+/* chart */
+.data{padding-block:clamp(56px,8vw,110px)}
+.data p{margin-top:18px;font-size:19px}
+#strip{display:block;width:100%;height:440px;margin-top:34px;overflow:visible}
+#strip text{font-family:var(--f);font-size:15px;fill:var(--mut)}#strip .b{fill:var(--ink);font-weight:800}#strip .v{font-weight:800;font-size:26px;fill:var(--ink)}
+#d3{font-size:clamp(20px,2.3vw,28px);line-height:1.5;max-width:34em;margin-top:34px}
+.data .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 48px}
+.end{background:var(--tile);padding-block:44px 80px}.end p+p{margin-top:.8em}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.wall{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:230px;gap:8px}.data .cols,.yours .two{grid-template-columns:minmax(0,1fr)}#routine li{grid-template-columns:minmax(0,9em) minmax(0,1fr);font-size:16px}.card{height:220px}.cov{font-size:16px;padding:12px}.hero{background-position:62% 100%}#strip{height:380px}}
+@media(prefers-reduced-motion:reduce){.cov{transition:none}}
+.open .card{min-height:0}.open .un{min-height:96px}.open .ph .un{min-height:0;padding-top:clamp(150px,15vw,190px)}
+</style>
+</head>
+<body>
+<header class="hero w"><div class="bar"><div class="ev"><small id="hd"></small><b id="hp"></b></div><button id="lang"></button></div><h1 id="t"></h1><p class="truth" id="truth"></p></header>
+<section class="intro w"><div class="in"><p id="lead"></p></div></section>
+<section class="game w" id="game"><div class="in"><h2 id="gt"></h2><p class="say" id="gs"></p><div class="grid" id="grid"></div><div class="row"><button class="go" id="go"></button><button id="show"></button><p id="res" role="status"></p></div></div></section>
+<section class="data w"><div class="in"><h2 id="dt"></h2><p id="d0"></p><ul id="routine"></ul><div class="cols"><p id="d1"></p><p id="d2"></p></div><svg id="strip" role="img"></svg><p id="d3"></p></div></section>
+<section class="miss w"><div class="in"><h2 id="mt"></h2><div class="wall" id="ml"></div></div></section>
+<section class="keep w"><div class="in"><div class="ev"><small id="kd"></small><b id="kp"></b></div><h2 id="kt"></h2><p id="k1"></p><p id="k2"></p></div></section>
+<section class="yours w" id="yours"><div class="in"><h2 id="yt"></h2><p id="yl"></p><div class="two"><div><label for="yp"><span id="ypl"></span><input type="text" id="yp" maxlength="60" autocomplete="off"></label><label for="yr"><span id="yrl"></span><input type="text" id="yr" maxlength="70" autocomplete="off"></label><div class="or"><label for="yf" style="margin:0"><span id="yfl"></span><input type="file" id="yf" accept=".ics,text/calendar"></label><p class="fine" id="yn"></p></div></div><div class="post" id="post" aria-live="polite"></div></div></div></section>
+<footer class="end w"><div class="in" id="end"></div></footer>
+<script>{
+const $=i=>document.getElementById(i),E=[[1,"1/2","初詣に行く",null,"場所が書いていない．どこだったか，大晦日にやっと思い出した","First shrine visit",null,"No place written down. It took me until New Year’s Eve to remember which shrine","ok"],[3,"3/16","温泉",null,"風呂の写真はない．瓶のフルーツ牛乳が1枚","Hot spring",null,"No photo of the bath. One photo of a bottle of fruit milk","ok"],[4,"4/9–7/16","深層学習基礎講座　第1回から第13回",["第13回",""],"研究の解析が忙しく，課題の時間が取れずに途中でやめた","Deep learning course, sessions 1 to 13",["13",""],"My research took the hours the homework needed. I stopped partway","off"],[8,"8/20","ボルダリング（8/20確定・時間未定）",["8/20確定",""],"行けなかった．行けたのは9月24日","Bouldering (8/20 confirmed, time not decided)",["8/20 confirmed",""],"I couldn’t go. We made it on September 24","off"],[9,"9/9","日本建築学会大会 学術講演会（広島）",null,"発表した．ありえないくらい緊張して，立っているだけで体がガクガクしていた．写真は同じ日の夕方の池","Annual architecture conference, Hiroshima",null,"Gave my talk. Impossibly nervous. Just standing there, my whole body shook. The pond is from later that day","ok"],[9,"9/24","ボルダリングみんなで行く",null,"行けた．8月20日のリベンジ","Bouldering with everyone",null,"We went. The rematch for August 20","ok"],[11,"11/3","まち歩き（子規庵・朝倉彫塑館）",null,"先生が速くて，見たかった店を見られなかった","City walk (Shiki-an, Asakura Museum)",null,"The professor walked fast. I missed the shops I wanted to see","ok"],[12,"12/23","スノボ（神立スノーリゾート）",["スノボ",""],"行けなかった","Snowboarding, Kandatsu",["Snowboarding",""],"Could not go","off"]],cal=[0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,0,1,0,4,2,3,0,0,0,1,4,0,0,0,0,1,0,1,1,0,0,1,1,1,2,1,0,1,1,0,0,1,1,0,1,0,0,0,1,5,0,0,0,0,0,0,3,1,0,0,1,1,1,2,0,0,0,0,1,0,1,1,0,0,0,1,1,0,0,0,0,1,1,0,2,0,0,0,0,0,2,4,1,0,0,1,4,4,3,1,0,3,0,3,5,6,3,1,1,1,0,0,0,4,0,0,1,0,5,4,1,1,0,0,0,3,5,1,2,0,0,0,3,5,1,0,1,0,0,3,4,1,0,1,0,0,3,3,2,0,0,0,0,3,4,1,0,0,0,0,3,4,1,0,1,0,0,3,4,2,1,0,0,0,3,5,1,0,0,0,2,2,5,1,0,0,1,1,2,0,0,0,0,1,2,1,1,1,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,3,1,1,2,3,3,2,4,10,7,11,9,6,4,10,11,5,7,8,6,6,11,9,9,8,9,7,6,9,9,11,12,11,8,8,10,10,10,10,11,10,11,9,6,9,10,5,3,1,6,3,2,4,1,2,2,4,4,7,9,4,4,3,6,5,3,5,2,3,3,5,5,4,5,10,0,3,6,4,3,10,5,3,5,5,8,5,7,6,1,4,7,7,8,7,7,3,3,8,4,6,5,5,5,2,5,7,6,6,3,2,2,6,6,5,7,7,3,4,7,7,6,7,3,3,4,7,5,4,8,2,2,3,2,3,3,2],gem=[43,64,20,32,29,37,23,28,9,25,5,29,15,58,19,23,42,104,23,37,51,15,10,102,4,34,34,39,72,15,31,122,131,15,3,18,26,55,23,27,0,3,2,28,23,78,85,33,33,86,33,33,58,0,50,11,10,5,2,10,3,0,19,27,14,21,71,46,49,21,9,46,17,23,11,30,57,17,18,13,22,36,13,74,21,9,32,51,22,13,17,42,22,25,15,0,8,14,64,96,5,12,48,47,29,43,14,44,55,42,11,54,32,15,38,8,28,47,22,24,4,3,7,22,22,24,116,9,46,13,35,26,36,22,5,37,18,27,35,43,24,33,24,5,16,36,32,9,6,10,49,12,52,31,19,17,21,22,22,50,15,51,46,46,40,27,15,11,15,14,7,18,13,3,25,7,6,12,35,6,2,14,12,8,0,2,0,11,11,18,8,37,17,9,1,8,9,5,6,2,8,8,23,10,1,11,66,6,2,16,4,4,15,29,89,25,14,5,1,2,0,1,3,0,19,9,3,8,15,2,1,0,0,1,0,1,0,0,0,0,1,0,0,0,0,4,3,9,9,7,1,0,3,6,0,5,11,30,7,1,0,2,0,6,10,6,3,0,6,5,0,0,0,4,5,0,19,0,0,0,0,1,1,0,1,0,7,3,0,2,0,0,0,0,0,0,7,0,0,0,0,0,3,0,0,0,0,0,0,0,2,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,2,5,6,0,15,5,13,0,0,1,0,0,0,0,0,0,0,0,2,0,1,1,3,3,8,0],cla=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,81,19,0,6,18,19,15,47,47,57,7,0,0,9,69,32,16,16,2,16,8,7,3,24,32,51,23,9,0,0,3,2,0,0,0,0,0,0,35,64,130,68,42,19,15,80,2,17,20,24,1,42,7,22,3,4,14,48,61,15,31,33,16,22,43,5,43,27,14,1,10,7,28,0,34,9,0,9,6,3,36,5,0,1,13,24,50,13,2,31,44,154,7,11,11,1,51,15,11,2,21,11,17,118,50,106,18,66,39,52,135,14,66,23,87,44,60,4,151,116,64,169,128,132,134,80,68,89,96,57,149,200,128,54,90,5,50,142,131,53,21,115,206,146,158,100,73,53,64,205,124,73,87,32,10,165,29,135,52,44,5,240,192,146,94,99,214,46,75,85,66,97,100,161,127,79,195,96,41,284,196,32,268,357,184,396,43],PH={"3/16":"milk","9/10":"under","9/24":"wall","5/13":"river","9/9":"pond","11/3":"stairs"},rt=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,4,3,3,4,4,4,4,4,4,4,4,4,4,4,3,4,3,3,4,4,4,4,4,4,4,4,4,4,4,3,4,3,4,4,4,4,1,1,0,0,1,0,0,0,0,0,0,1,1,1,1,0,1,0,1,1,0,1,0,0,0,1,2,0,0,0,0,0,0,1,0,2,0,0,0,1,2,0,1,0,0,0,1,1,1,1,0,0,0,1,1,0,1,0,1,0,1,1,0,1,0,0,0,1,1,0,1,0,0,0,1,1,0,1,0,0,0,2,1,0,2,0,0,0,0,0,0,0];
+const S=[0,31,59,90,120,151,181,212,243,273,304,334,365],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const K=[['#2b62d9'],['#1f7a55'],['#f2b52c','#201800'],['#7a4bc4'],['#d9431e'],['#0f7f8c']];
+const sum=(a,m)=>a.slice(S[m],S[m+1]).reduce((x,y)=>x+y,0);
+const T={ja:{b:'English',hd:'2026年9月10日（木）',hp:'尾道：千光寺・猫の細道・浄土寺',t:'ここは尾道じゃない',tr:'岩国の錦帯橋．予定表には，この日は尾道にいたと書いてある．尾道に着いたのは次の日だった．',l:'予定表に残るのは，するつもりだったこと．その日が変わっても，書き直す人はいない．だから大晦日に，1年分の予定を写真と記憶で確かめた．日本で建築を学ぶ学生の予定表で，夏からはAIが書いている．',
+gt:'予定どおりにならなかった3つは，どれ？',gs:'本物の予定から8件．3つは，書いたとおりにならなかった．言葉だけを見て選んで，めくって確かめる．',go:'めくって確かめる',show:'答えを見る',again:'もう一度',left:n=>n?`あと${n}つ選ぶ`:'3つ選んだ',
+rt:n=>n<0?'消し線の3つが，書いたとおりにならなかった':`3つのうち${n}つ当たり`,rs:'「確定」とまで書いた8月20日も，行けなかった．言葉からは見分けられない．',
+dt:'8月，昼食まで予定になった',d0:'6月の末に使うAIをClaudeに替えて，夏から予定を書いてもらうようになった．だらけないように，困らないようにと入れてもらううちに，起きる時間から昼食まで予定になった．次の5種類だけで184件ある．',ro:[['起床・朝食・支度',41],['家を出る',39],['昼食',37],['一日の締め',36],['夕食・休憩',31]],
+d1:'2026年の予定は，全部で984件．数を見たとき，恐ろしいと思った．9月だけで266件あって，そのうち115件は，起きるとか食べるとかの，この5種類だった．',d2:'下の半分は，AIに送った言葉の数．AIに話しかけなかった日は，1年で7日しかない．それでも，予定がいちばん多い9月は，話しかけた数がいちばん少なかった．予定の数は，忙しさの数ではなかった．',d3:'助かってはいる．何が大事かわかるし，移動中は本を読んでいればいい．「すみません，忘れてました」も，ほとんど言わなくなった．その代わり，少し疲れている．その理由も，ここにある気がする．',
+up:'予定',rl:'うち，生活の5種類',g:'Geminiに送った言葉',c:'Claudeに送った言葉',ev:'件の予定',ms:'件の言葉',m:m=>innerWidth<620?m+1:m+1+'月',
+mt:'昼食は載っているのに，これは載っていない',miss:[['cats','9/11','1日遅れの尾道．机の上に猫が2匹いた','l'],['whitecat','3/25','ベトナムの夜，白い猫',''],['steps','9/11','尾道は，階段にも猫がいる',''],['ramen','9/11','尾道のラーメン',''],['river','5/14','窓の外の川',''],['under','9/10','錦帯橋を，下から見上げた','m'],['car','9/10','木炭で走る車．これも岩国','m']],
+kd:'平日 17:00（4月23日から）',kp:'研究進捗と環境への再認識（日報）',kt:'これは，来年も残す',k1:'ToDoに入れてあったので，984件には数えていない．AIに任せる前に，自分で入れた．毎日5時に通知が来るだけ．押さない日もある．見ているだけの日もある．',k2:'研究をするために進学した．それを周りが助けてくれている．忘れないために，入れている．',yt:'今度は，君の予定表',yl:'今年，書いたとおりにならなかった予定を1つ思い出してほしい．',ypl:'予定表に書いてあったこと',yrl:'本当は，どうなった？',php:'朝7時　ジム',phr:'8時まで寝ていた',yfl:'または，自分の予定表（.icsファイル）を開く',yn:'2026年の過ぎた予定から8件を選んで，1件ずつ聞く．ファイルはこのブラウザの中だけで読む．どこにも送らない．',q:['書いたとおり','違った','思い出せない'],qn:(i,n)=>`${i} / ${n}`,bad:'2026年の過ぎた予定が見つからなかった．別のファイルで試してほしい．',
+fin:(a,b,c,n)=>`${n}件のうち，書いたとおりは${a}件`,sub:(a,b,c)=>`違ったのが${b}件，思い出せないのが${c}件．`,re:'別の予定で試す',
+e:['予定の文は，長いものを一部省いた．確かめたのは23件で，984件の全部ではない．','言葉の数は，今も履歴に残っている会話だけを数えた．グラフの上と下は縮尺が別々．','僕の記憶だけが頼りの項目もある．人のことと，研究の中身と，就活は載せていない．']},
+en:{b:'日本語',hd:'Thursday, September 10, 2026',hp:'Onomichi: Senkoji, Cat Alley, Jodoji',t:'This is not Onomichi',tr:'This is the Kintai Bridge in Iwakuni. My calendar still says I spent the day in Onomichi. I got there a day late.',l:'A calendar keeps what you meant to do. When the day goes another way, nobody goes back to fix it. So on New Year’s Eve I checked mine against my photos and my memory. I’m an architecture student in Japan, and since summer an AI has been writing my calendar.',
+gt:'Three of these didn’t go as written. Which three?',gs:'Eight real entries from my year, translated. Go by the wording alone, pick three, then lift the blocks.',go:'Lift the blocks',show:'Just show me',again:'Start again',left:n=>n?`Pick ${n} more`:'Three picked',
+rt:n=>n<0?'The three struck out didn’t go as written':`You found ${n} of 3`,rs:'Even August 20, marked “confirmed”, never happened. The wording won’t tell you.',
+dt:'In August, lunch became an appointment',d0:'At the end of June I switched to Claude, and over the summer I began having it fill in my calendar, so I wouldn’t get lazy or be caught out. Soon my whole day was on there, from waking up to lunch. These five kinds of entry alone come to 184.',ro:[['Wake up, breakfast',41],['Leave the house',39],['Lunch',37],['Wrap up the day',36],['Dinner, rest',31]],
+d1:'My 2026 calendar holds 984 entries. The number scared me. September alone has 266, and 115 of those are these five: getting up, going out, eating, and calling it a day.',d2:'The lower half counts the messages I sent to AI assistants. There were only 7 days all year when I sent none. Yet September, my fullest month, was the month I wrote to them least. A full calendar was not a busy life.',d3:'It does help. I can see what matters, and on the train I can just read a book. I almost never have to say “sorry, I forgot”. But I have also felt a little tired, and I suspect part of the reason is in here too.',
+up:'Calendar entries',rl:'of which, those five kinds',g:'Messages to Gemini',c:'Messages to Claude',ev:' entries',ms:' messages',m:m=>innerWidth<620?MN[m][0]:MN[m],
+mt:'It has my lunches. It doesn’t have these',miss:[['cats','9/11','Onomichi, a day late. Two cats on the table','l'],['whitecat','3/25','A white cat, Vietnam',''],['steps','9/11','More cats, on the steps',''],['ramen','9/11','Ramen in Onomichi',''],['river','5/14','A river, out the window',''],['under','9/10','The Kintai Bridge, from below','m'],['car','9/10','A car that runs on charcoal. Also Iwakuni','m']],
+kd:'Weekdays, 5:00 pm, since April 23',kp:'Research progress, and noticing again what surrounds me (daily report)',kt:'This one stays',k1:'It is a to-do, so it isn’t in the 984. I put it there myself, before I handed my calendar to an AI. It is only a notification at five o’clock. Some days I don’t even click it. I just look.',k2:'I went on to graduate school to do research, and the people around me help me do it. The entry is there so I don’t forget that.',yt:'Now try yours',yl:'Think of one plan from this year that didn’t go as written.',ypl:'What your calendar said',yrl:'What really happened',php:'Gym, 7:00 am',phr:'I slept until eight',yfl:'Or open your own calendar (.ics file)',yn:'It picks eight past entries from 2026 and asks about them one at a time. The file is read inside this browser and never sent anywhere.',q:['As written','Not as written','I can’t remember'],qn:(i,n)=>`${i} of ${n}`,bad:'No past entries from 2026 in that file. Try another one.',
+fin:(a,b,c,n)=>`${a} of ${n} went as written`,sub:(a,b,c)=>`${b} didn’t. ${c} you can’t remember.`,re:'Try another plan',
+e:['Long entries are shortened. I checked 23 entries, not all 984.','The message counts cover only chats that still exist in my history. The two halves of the chart use separate scales.','Some items rest only on my memory. I left out other people, the content of my research, and my job search.']}};
+let L=(navigator.language||'').startsWith('ja')?'ja':'en',open=false,pick=new Set(),scored=-1;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const SHOW=['1/2','3/16','4/9–7/16','8/20','9/9','9/24','11/3','12/23'],P=E.map((e,i)=>({e,i})).filter(o=>SHOW.includes(o.e[1]));
+const grid=()=>{const k=L==='ja'?2:5;$('grid').className='grid'+(open?' open':'');
+$('grid').innerHTML=P.map(({e,i},n)=>{const c=K[[0,2,4,5,3,1,0,2][n]],ph=PH[e[1]];return `<button class="card ${ph?'ph':''}  ${e[8]==='off'?'off':''} ${pick.has(i)?'pick':''}" id="c${i}" data-i="${i}" aria-pressed="${pick.has(i)}" style="--k:${c[0]};--t:${c[1]||'#fff'}"><div class="cov"><small>${e[1]}</small>${esc(e[k])}</div>${open?`<div class="un" ${ph?`style="background-image:url(ph/${ph}.jpg)${ph==='milk'?';background-position:50% 78%':''}"`:''}><span>${esc(e[k+2])}</span></div>`:''}</button>`}).join('');stat()};
+const stat=()=>{const t=T[L];$('go').hidden=open;$('go').disabled=pick.size!==3;$('go').textContent=t.go;$('show').textContent=open?t.again:t.show;$('res').textContent=open?'':t.left(3-pick.size);$('gt').textContent=open?t.rt(scored):t.gt;$('gs').textContent=open?t.rs:t.gs};
+$('grid').onclick=ev=>{const b=ev.target.closest('.card');if(!b||open)return;const i=+b.dataset.i;if(pick.has(i))pick.delete(i);else if(pick.size<3)pick.add(i);else return;b.classList.toggle('pick',pick.has(i));b.setAttribute('aria-pressed',pick.has(i));stat()};
+$('go').onclick=()=>{scored=[...pick].filter(i=>E[i][8]==='off').length;open=true;grid();$('game').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('show').onclick=()=>{if(open){open=false;pick.clear();scored=-1}else open=true;grid();$('game').scrollIntoView()};
+let Q=null,qi=0,ans=[0,0,0],err=false;
+const h=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;x.textContent=txt;return x};
+const post=()=>{const t=T[L],p=$('post');p.replaceChildren();
+if(err){p.append(h('div','big',t.bad));return}
+if(!Q){const a=$('yp').value.trim(),b=$('yr').value.trim(),c=h('div','ev'+(a?'':' dim'),a||t.php);p.append(c,h('div','big'+(b?'':' dim'),b||t.phr));return}
+if(qi<Q.length){const c=h('div','ev','');c.append(h('small','',Q[qi].d),h('b','',Q[qi].s));const w=h('div','row','');t.q.forEach((x,i)=>{const b=h('button','',x);b.onclick=()=>{ans[i]++;qi++;post();$('post').querySelector('button')?.focus({preventScroll:true})};w.append(b)});p.append(h('div','',t.qn(qi+1,Q.length)),c,w);return}
+const y=h('div','tally','');['#1f7a55','#d9431e','#b9c0c6'].forEach((k,i)=>{if(!ans[i])return;const x=h('i','','');x.style.cssText=`flex:${ans[i]};background:${k}`;y.append(x)});const b=h('button','',t.re);b.onclick=()=>{Q=null;$('yf').value='';post()};
+p.append(h('div','big',t.fin(...ans,Q.length)),y,h('div','',t.sub(...ans)),b)};
+const ics=x=>{const out=new Map(),now=new Date(),pad=n=>String(n).padStart(2,'0'),td=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;for(const v of x.replace(/\r?\n[ \t]/g,'').split('BEGIN:VEVENT').slice(1)){const a=v.match(/^DTSTART[^:\n]*:(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(\d\d)(Z?))?/m),m=v.match(/^SUMMARY[^:\n]*:(.*)$/m);if(!a||!m||/^STATUS:CANCELLED/m.test(v))continue;let d=`${a[1]}-${a[2]}-${a[3]}`;if(a[7]){const z=new Date(Date.UTC(+a[1],a[2]-1,+a[3],+a[4],+a[5]));d=`${z.getFullYear()}-${pad(z.getMonth()+1)}-${pad(z.getDate())}`}const s=m[1].trim().replace(/\\n/gi,' ').replace(/\\([,;\\])/g,'$1');if(s&&d.startsWith('2026')&&d<td&&!out.has(s))out.set(s,{d,s:s.slice(0,90)})}
+const l=[...out.values()];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l.slice(0,8).sort((a,b)=>a.d<b.d?-1:1)};
+$('yf').onchange=async()=>{const f=$('yf').files[0];if(!f)return;let l=[];try{l=ics(await f.text())}catch{}err=!l.length;Q=l.length?l:null;qi=0;ans=[0,0,0];post()};
+for(const i of['yp','yr'])$(i).oninput=()=>{Q=null;err=false;post()};
+const strip=()=>{const el=$('strip'),W=el.clientWidth,H=el.clientHeight;if(!W)return;const t=T[L],x=d=>d/365*W,mid=H*.46,hu=mid-64,hd=H-mid-92,mc=Math.max(...cal),mg=Math.max(...gem.map((v,d)=>v+cla[d])),sw=Math.max(1,W/365*.72),s=W<620;
+let u='',q='',v='',z='',o='';for(let d=0;d<365;d++){const X=x(d+.5).toFixed(1),y=mid+3+gem[d]/mg*hd;const yr=mid-3-rt[d]/mc*hu;if(rt[d])q+=`M${X} ${mid-3}V${yr.toFixed(1)}`;if(cal[d]>rt[d])u+=`M${X} ${yr.toFixed(1)}V${(mid-3-cal[d]/mc*hu).toFixed(1)}`;if(gem[d])v+=`M${X} ${mid+3}V${y.toFixed(1)}`;if(cla[d])z+=`M${X} ${y.toFixed(1)}V${(y+cla[d]/mg*hd).toFixed(1)}`}
+for(let m=0;m<12;m++)o+=`<text x="${x((S[m]+S[m+1])/2)}" y="${H-6}" text-anchor="middle" ${m===8?'class="b"':''}>${t.m(m)}</text>`;
+const a=x(S[8]),b=x(S[9]);
+el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('aria-label',t.d1);
+el.innerHTML=`<rect x="${a}" y="0" width="${b-a}" height="${H-28}" fill="var(--tile)"/><path d="${u}" stroke="var(--cal)" stroke-width="${sw}"/><path d="${q}" stroke="light-dark(#e0a010,#f2b52c)" stroke-width="${sw}"/><path d="${v}" stroke="var(--g)" stroke-width="${sw}"/><path d="${z}" stroke="var(--c)" stroke-width="${sw}"/>
+<text class="b" x="0" y="54" style="fill:var(--cal)">${t.up}</text><text class="b" x="0" y="76" style="fill:light-dark(#8a5f00,#f2b52c)">${t.rl}</text><text class="b" x="0" y="${H-54}" style="fill:light-dark(#a8492f,#e29a86)">${t.g}</text><text class="b" x="${s?W:x(S[9]+4)}" ${s?'text-anchor="end"':''} y="${H-54+(s?0:0)}" style="fill:var(--c)">${s?'Claude':t.c}</text>
+<text x="${a-10}" y="26" text-anchor="end"><tspan class="v">266</tspan>${t.ev}</text><text x="${a-10}" y="${H-(s?76:54)}" text-anchor="end"><tspan class="v">732</tspan>${t.ms}</text>${o}`};
+const draw=()=>{const t=T[L],k=L==='ja'?2:5;document.documentElement.lang=L;for(const[i,q]of[['lang','b'],['hd','hd'],['hp','hp'],['t','t'],['truth','tr'],['lead','l'],['mt','mt'],['dt','dt'],['d0','d0'],['d3','d3'],['yt','yt'],['kd','kd'],['kp','kp'],['kt','kt'],['k1','k1'],['k2','k2'],['yl','yl'],['ypl','ypl'],['yrl','yrl'],['yfl','yfl'],['yn','yn'],['d1','d1'],['d2','d2']])$(i).textContent=t[q];
+$('ml').innerHTML=t.miss.map(e=>`<figure class="${e[3]}" style="background-image:url(ph/${e[0]}.jpg)"><figcaption><b>${e[1]}</b>${e[2]}</figcaption></figure>`).join('');$('end').innerHTML=t.e.map(s=>`<p>${s}</p>`).join('');$('routine').innerHTML=t.ro.map(([n,v])=>`<li>${n}<b style="width:${v/41*100}%">${v}</b></li>`).join('');$('yp').placeholder=t.php;$('yr').placeholder=t.phr;post();grid();strip()};
+$('lang').onclick=()=>{L=L==='ja'?'en':'ja';draw()};
+draw();const ro=new ResizeObserver(strip);ro.observe($('strip'));
+}</script>
+
+</body>
+</html>
